@@ -3,120 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineTrack</title>
+    <title>CineTrack - Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="bg-[#090B10] text-white min-h-screen">
 
-    <main class="max-w-[1600px] mx-auto">
+    <main class="max-w-[1400px] mx-auto">
 
-
-        <header class="flex flex-col sm:flex-row justify-between items-center gap-5 px-6 md:px-10 py-6 border-b border-gray-800">
-
-            <div class="text-2xl font-bold tracking-wide">
+        <header class="flex flex-col sm:flex-row justify-between items-center gap-4 px-6 md:px-10 py-6 border-b border-gray-800">
+            <a href="index.html" class="text-2xl font-bold tracking-wide">
                 Cine<span class="text-yellow-400">Track</span>
-            </div>
-
-            <form class="w-full sm:max-w-md">
-                <div class="relative">
-                    <input
-                        id="searchInput"
-                        class="w-full bg-[#171A23] border border-gray-700 rounded-full px-5 py-3 text-sm outline-none focus:border-yellow-400 transition"
-                        type="text"
-                        placeholder="Rechercher un film ou une série..."
-                    >
-                </div>
-            </form>
-
-            <a href="admin.html"
-                class="bg-yellow-400 text-black font-semibold px-6 py-2.5 rounded-full hover:bg-yellow-300 transition">
-                Admin
             </a>
 
+            <div class="flex items-center gap-4">
+                <span class="text-gray-400 text-sm">Administration</span>
+                <a href="index.html" class="bg-[#171A23] border border-gray-700 text-white px-5 py-2.5 rounded-full hover:border-yellow-400 transition text-sm">
+                    Retour au catalogue
+                </a>
+            </div>
         </header>
 
         <section class="px-6 md:px-10 pt-10 pb-8">
-
             <p class="text-yellow-400 text-sm font-semibold uppercase tracking-[3px] mb-3">
-                Votre univers cinéma
+                Espace administrateur
             </p>
 
-            <h1 class="text-3xl md:text-5xl font-bold mb-3">
-                Explorez votre prochain <span class="text-yellow-400">favori.</span>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">
+                Gestion du <span class="text-yellow-400">catalogue.</span>
             </h1>
 
-            <p class="text-gray-400 text-sm md:text-base">
-                Découvrez des films et des séries, et gardez vos favoris à portée de main.
+            <p class="text-gray-400">
+                Ajoutez, modifiez et gérez les films et les séries de CineTrack.
             </p>
-
         </section>
 
-        <section class="flex flex-wrap items-center justify-between gap-4 px-6 md:px-10 py-5">
+        <div class="px-6 md:px-10 pb-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-            <h2 class="text-xl font-bold">Catalogue</h2>
+            <section class="lg:col-span-1">
+                <div class="bg-[#12151D] border border-gray-800 rounded-2xl p-6">
 
-            <select
-                id="optionFilter"
-                class="bg-[#171A23] border border-gray-700 text-white rounded-lg px-4 py-2.5 outline-none focus:border-yellow-400"
-            >
-                <option value="all">Tout afficher</option>
-                <option value="movie">Films</option>
-                <option value="series">Séries</option>
-            </select>
+                    <h2 class="text-xl font-bold mb-2">Ajouter un contenu</h2>
+                    <p class="text-gray-500 text-sm mb-6">Remplissez les informations ci-dessous.</p>
 
-        </section>
+                    <form id="contentForm" class="flex flex-col gap-5">
 
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Titre</label>
+                            <input
+                                id="title"
+                                type="text"
+                                placeholder="Nom du film ou de la série"
+                                class="w-full bg-[#090B10] border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-400 transition text-sm"
+                            >
+                        </div>
 
-        <div class="flex flex-col lg:flex-row px-6 md:px-10 gap-8 min-h-screen pb-10">
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Type</label>
+                            <select
+                                id="type"
+                                class="w-full bg-[#090B10] border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-400 transition text-sm"
+                            >
+                                <option value="movie">Film</option>
+                                <option value="series">Série</option>
+                            </select>
+                        </div>
 
-            <section
-                id="list"
-                class="flex-1 min-w-0 flex flex-wrap gap-5 content-start"
-            ></section>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Année</label>
+                            <input
+                                id="year"
+                                type="number"
+                                placeholder="2026"
+                                class="w-full bg-[#090B10] border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-400 transition text-sm"
+                            >
+                        </div>
 
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Image URL</label>
+                            <input
+                                id="image"
+                                type="text"
+                                placeholder="https://..."
+                                class="w-full bg-[#090B10] border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-400 transition text-sm"
+                            >
+                        </div>
 
-            <aside class="w-full lg:w-72 lg:shrink-0">
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Description</label>
+                            <textarea
+                                id="description"
+                                rows="4"
+                                placeholder="Description du contenu..."
+                                class="w-full bg-[#090B10] border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-400 transition text-sm resize-none"
+                            ></textarea>
+                        </div>
 
-                <div class="bg-[#12151D] border border-gray-800 rounded-2xl p-5 sticky top-6">
+                        <button
+                            type="submit"
+                            class="w-full bg-yellow-400 text-black font-bold py-3 rounded-lg hover:bg-yellow-300 transition"
+                        >
+                            Ajouter au catalogue
+                        </button>
 
-                    <div class="flex items-center justify-between mb-5">
-                        <h2 class="text-lg font-bold">Mes favoris</h2>
-                        <span class="text-yellow-400 text-xl">★</span>
+                    </form>
+                </div>
+            </section>
+
+            <section class="lg:col-span-2">
+
+                <div class="bg-[#12151D] border border-gray-800 rounded-2xl p-6">
+
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold">Contenus disponibles</h2>
+                            <p class="text-gray-500 text-sm mt-1">Gérez votre catalogue.</p>
+                        </div>
+
+                        <span class="text-yellow-400 text-sm font-semibold">Bibliothèque</span>
                     </div>
 
-                    <div id="favoritesList" class="flex flex-col gap-3">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-700 text-gray-400">
+                                    <th class="py-4 pr-4 font-medium">Titre</th>
+                                    <th class="py-4 px-4 font-medium">Type</th>
+                                    <th class="py-4 px-4 font-medium">Année</th>
+                                    <th class="py-4 pl-4 font-medium">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="contentList" class="divide-y divide-gray-800">
+                            </tbody>
+                        </table>
                     </div>
 
                 </div>
 
-            </aside>
-
-        </div>
-
-        <div
-            id="pagination"
-            class="flex justify-center items-center gap-2 px-5 py-10"
-        ></div>
-
-
-        <div
-            id="modal"
-            class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex justify-center items-center z-50 p-4"
-        >
-
-            <div class="bg-[#171A23] border border-gray-700 p-6 md:p-8 rounded-2xl w-full md:w-1/2 max-h-[90vh] overflow-y-auto shadow-2xl">
-
-                <button
-                    id="closeModal"
-                    class="text-gray-400 hover:text-yellow-400 text-2xl float-right transition"
-                >
-                    &times;
-                </button>
-
-                <div id="modalContent" class="text-white"></div>
-
-            </div>
+            </section>
 
         </div>
 
@@ -126,7 +151,7 @@
 
     </main>
 
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/admin.js"></script>
 
 </body>
 </html>
