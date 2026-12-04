@@ -6,37 +6,132 @@
     <title>CineTrack</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-950">
-    <main>
-        <header class="flex justify-center items-center bg-gray-950 p-5 gap-4">
-            <form class="w-full flex justify-center">
-                <input id="searchInput" class="w-96 h-10 rounded-lg bg-white text-center" type="text" placeholder="chercher un movie">
-            </form>
-            <a href="admin.html" class="text-yellow-400 font-bold hover:text-yellow-300">Admin</a>
-        </header>
-        <section class="flex justify-start bg-yellow-400 p-2">
-            <select id="optionFilter" class="border rounded-lg text-gray-800 px-4 py-2 border-gray-800">
-                <option value="all">Tous</option>
-                <option value="movie">Movie</option>
-                <option value="series">Serie</option>
-            </select>
-        </section>
-        <div class="flex flex-col lg:flex-row min-h-screen p-4 gap-4">
-            <section id="list" class="flex-1 min-w-0 flex flex-wrap gap-4 content-start"></section>
-            <aside class="w-full lg:w-64 lg:shrink-0 border-2 border-gray-700 p-5 rounded-xl bg-gray-900">
-                <p class="text-xl font-bold bg-black text-gray-300 text-center p-2 rounded-lg">Favorites</p>
-                <div id="favoritesList" class="mt-4 flex flex-col gap-3"></div>
-            </aside>
-        </div>
-        <div id="pagination" class="flex justify-center items-center gap-2 p-5"></div>
-        <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-50 p-4">
-            <div class="bg-gray-800 p-6 rounded-xl w-full md:w-1/2 max-h-[90vh] overflow-y-auto">
-                <button id="closeModal" class="text-white text-2xl float-right">X</button>
-                <div id="modalContent" class="text-white"></div>
+
+<body class="bg-[#090B10] text-white min-h-screen">
+
+    <main class="max-w-[1600px] mx-auto">
+
+        <!-- HEADER -->
+        <header class="flex flex-col sm:flex-row justify-between items-center gap-5 px-6 md:px-10 py-6 border-b border-gray-800">
+
+            <div class="text-2xl font-bold tracking-wide">
+                Cine<span class="text-yellow-400">Track</span>
             </div>
+
+            <form class="w-full sm:max-w-md">
+                <div class="relative">
+                    <input
+                        id="searchInput"
+                        class="w-full bg-[#171A23] border border-gray-700 rounded-full px-5 py-3 text-sm outline-none focus:border-yellow-400 transition"
+                        type="text"
+                        placeholder="Rechercher un film ou une série..."
+                    >
+                </div>
+            </form>
+
+            <a href="admin.html"
+                class="bg-yellow-400 text-black font-semibold px-6 py-2.5 rounded-full hover:bg-yellow-300 transition">
+                Admin
+            </a>
+
+        </header>
+
+        <!-- HERO -->
+        <section class="px-6 md:px-10 pt-10 pb-8">
+
+            <p class="text-yellow-400 text-sm font-semibold uppercase tracking-[3px] mb-3">
+                Votre univers cinéma
+            </p>
+
+            <h1 class="text-3xl md:text-5xl font-bold mb-3">
+                Explorez votre prochain <span class="text-yellow-400">favori.</span>
+            </h1>
+
+            <p class="text-gray-400 text-sm md:text-base">
+                Découvrez des films et des séries, et gardez vos favoris à portée de main.
+            </p>
+
+        </section>
+
+        <!-- FILTER -->
+        <section class="flex flex-wrap items-center justify-between gap-4 px-6 md:px-10 py-5">
+
+            <h2 class="text-xl font-bold">Catalogue</h2>
+
+            <select
+                id="optionFilter"
+                class="bg-[#171A23] border border-gray-700 text-white rounded-lg px-4 py-2.5 outline-none focus:border-yellow-400"
+            >
+                <option value="all">Tout afficher</option>
+                <option value="movie">Films</option>
+                <option value="series">Séries</option>
+            </select>
+
+        </section>
+
+        <!-- CONTENT -->
+        <div class="flex flex-col lg:flex-row px-6 md:px-10 gap-8 min-h-screen pb-10">
+
+            <!-- MOVIES LIST -->
+            <section
+                id="list"
+                class="flex-1 min-w-0 flex flex-wrap gap-5 content-start"
+            ></section>
+
+            <!-- FAVORITES -->
+            <aside class="w-full lg:w-72 lg:shrink-0">
+
+                <div class="bg-[#12151D] border border-gray-800 rounded-2xl p-5 sticky top-6">
+
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="text-lg font-bold">Mes favoris</h2>
+                        <span class="text-yellow-400 text-xl">★</span>
+                    </div>
+
+                    <div id="favoritesList" class="flex flex-col gap-3">
+                    </div>
+
+                </div>
+
+            </aside>
+
         </div>
-        <footer></footer>
+
+        <!-- PAGINATION -->
+        <div
+            id="pagination"
+            class="flex justify-center items-center gap-2 px-5 py-10"
+        ></div>
+
+        <!-- MODAL -->
+        <div
+            id="modal"
+            class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex justify-center items-center z-50 p-4"
+        >
+
+            <div class="bg-[#171A23] border border-gray-700 p-6 md:p-8 rounded-2xl w-full md:w-1/2 max-h-[90vh] overflow-y-auto shadow-2xl">
+
+                <button
+                    id="closeModal"
+                    class="text-gray-400 hover:text-yellow-400 text-2xl float-right transition"
+                >
+                    &times;
+                </button>
+
+                <div id="modalContent" class="text-white"></div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-gray-800 text-center py-6 text-gray-500 text-sm">
+            © 2026 CineTrack. Tous droits réservés.
+        </footer>
+
     </main>
+
     <script type="module" src="./src/main.js"></script>
+
 </body>
 </html>
